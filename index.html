@@ -12,6 +12,7 @@
     <link rel="apple-touch-icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 128 128'%3E%3Crect width='128' height='128' rx='28' fill='%230b132b'/%3E%3Cpath d='M46 26h36M54 26v24l-18 38a12 12 0 0 0 11 17h34a12 12 0 0 0 11-17L74 50V26' fill='none' stroke='%233b82f6' stroke-width='7' stroke-linecap='round' stroke-linejoin='round'/%3E%3Cpath d='M42 80h44' stroke='%2310b981' stroke-width='7' stroke-linecap='round'/%3E%3C/svg%3E">
     <title>Assistente de Análise de Exames Laboratoriais</title>
     <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
     <style>
         :root {
             --bg-top: #0b132b;
@@ -482,7 +483,6 @@
             flex: 1 1 200px;
         }
 
-        /* Tela de carregamento */
         .loading-box {
             text-align: center;
             padding: 38px 20px;
@@ -502,7 +502,6 @@
             margin: 0 auto 16px;
         }
 
-        /* Relatório Visual */
         @keyframes pulseAlert {
             0%, 100% {
                 box-shadow: 0 0 0 0 rgba(239, 68, 68, 0.55);
@@ -858,13 +857,11 @@
         <p>Interpretação técnica e educacional individualizada a partir de PDFs, fotos ou resultados laboratoriais.</p>
     </header>
 
-    <!-- Notificação interna -->
     <div id="toast-box" class="toast hidden no-print" role="status">
         <span id="toast-msg"></span>
         <button type="button" onclick="fecharToast()" aria-label="Fechar aviso">✕</button>
     </div>
 
-    <!-- Modal de confirmação para nova avaliação -->
     <div id="modal-reset" class="modal-backdrop hidden no-print">
         <div class="modal-card">
             <h3 style="font-size: 1.1rem; font-weight: 800; margin-bottom: 8px;">Iniciar nova avaliação?</h3>
@@ -878,14 +875,12 @@
         </div>
     </div>
 
-    <!-- Barra de etapas -->
     <nav id="stepper" class="stepper hidden no-print" aria-label="Etapas">
         <button type="button" id="pill-1" class="step-pill active" onclick="irParaTela('tela-anamnese')">1. Anamnese</button>
         <button type="button" id="pill-2" class="step-pill" onclick="irParaTela('tela-exames')">2. Exames</button>
         <button type="button" id="pill-3" class="step-pill" onclick="irParaRelatorioSeDisponivel()">3. Relatório</button>
     </nav>
 
-    <!-- TELA 0: INÍCIO -->
     <section id="tela-inicio" class="card" style="text-align: center;">
         <h2 style="font-size: 1.25rem; font-weight: 800; margin-bottom: 8px;">Avaliação Laboratorial Estruturada</h2>
         <p style="font-size: 0.9rem; color: var(--muted); max-width: 620px; margin: 0 auto;">
@@ -924,7 +919,6 @@
         </div>
     </section>
 
-    <!-- TELA 1: ETAPA 1 - ANAMNESE -->
     <section id="tela-anamnese" class="card hidden">
         <div class="section-heading">
             <span>ETAPA 1 — ANAMNESE INDIVIDUAL</span>
@@ -971,7 +965,6 @@
             </div>
         </div>
 
-        <!-- Bloco condicional: DETALHES DO HISTÓRICO HORMONAL -->
         <div id="bloco-hormonal" class="hormone-box hidden">
             <div class="hormone-box-title">DETALHES DO HISTÓRICO HORMONAL</div>
             <div class="form-grid">
@@ -1014,7 +1007,6 @@
         </div>
     </section>
 
-    <!-- TELA 2: ETAPA 2 - ENVIO DOS EXAMES -->
     <section id="tela-exames" class="card hidden">
         <div class="section-heading">
             <span>ETAPA 2 — ENVIO DOS EXAMES</span>
@@ -1041,7 +1033,6 @@
             <div id="arquivos-grid" class="file-grid"></div>
         </div>
 
-        <!-- Opcional: colar texto do laudo caso use offline -->
         <details class="collapse-box" id="box-texto-opcional">
             <summary>📋 Colar texto do laudo manualmente (Opcional — útil se estiver offline)</summary>
             <div class="collapse-body">
@@ -1049,12 +1040,11 @@
             </div>
         </details>
 
-        <!-- Opcional: configurar chave API Gemini para uso fora da prévia / local -->
         <details class="collapse-box">
-            <summary>⚙️ Configurar Chave API Gemini (Opcional para uso offline/local)</summary>
+            <summary>⚙️ Configurar Chave API Gemini (Opcional para OCR em PDFs escaneados/imagens)</summary>
             <div class="collapse-body">
                 <p style="font-size: 0.8rem; color: var(--muted); margin-bottom: 8px;">
-                    Na prévia do chat a leitura multimodal funciona automaticamente. Se você salvar este arquivo HTML para rodar fora da prévia e quiser leitura óptica de imagens/PDFs, cole sua chave gratuita do Google AI Studio abaixo (salva apenas neste aparelho):
+                    PDFs com texto são lidos localmente via PDF.js. Para leitura OCR de imagens ou PDFs digitalizados sem texto selecionável, cole sua chave do Google AI Studio abaixo (salva apenas neste aparelho):
                 </p>
                 <input type="password" id="f_api_key" placeholder="Cole sua Gemini API Key (AIzaSy...)" onchange="salvarEstadoLocal()">
             </div>
@@ -1068,7 +1058,6 @@
         </div>
     </section>
 
-    <!-- TELA DE CARREGAMENTO -->
     <section id="tela-loading" class="card hidden">
         <div class="loading-box">
             <div class="spinner"></div>
@@ -1082,7 +1071,6 @@
         </div>
     </section>
 
-    <!-- TELA 3: RELATÓRIO VISUAL INTERATIVO -->
     <section id="tela-relatorio" class="hidden">
         <div class="card">
             <div class="section-heading">
@@ -1090,45 +1078,36 @@
                 <span id="badge-data-emissao" style="font-size: 0.76rem; color: #6ee7b7;"></span>
             </div>
 
-            <!-- Aviso caso tenha usado fallback local em imagem/PDF comprimido -->
             <div id="fallback-banner-container"></div>
-
-            <!-- Banner de Alerta Crítico (quando aplicável) -->
             <div id="alerta-critico-container"></div>
 
-            <!-- Seção 1: Identificação -->
             <div class="report-block">
                 <div class="report-block-title">1. Identificação do Paciente</div>
                 <div id="rel-identificacao" class="id-grid"></div>
             </div>
 
-            <!-- Seção 2: Histórico Hormonal -->
             <div class="report-block">
                 <div class="report-block-title">2. Histórico Hormonal</div>
                 <div id="rel-hormonal"></div>
             </div>
 
-            <!-- Seção 3: Resumo Geral -->
             <div class="report-block">
                 <div class="report-block-title">3. Resumo Geral</div>
                 <div id="rel-kpis" class="kpi-grid" style="margin-bottom: 12px;"></div>
                 <p id="rel-resumo-texto" style="font-size: 0.88rem; color: #cbd5e1;"></p>
             </div>
 
-            <!-- Seção 4: Análise Detalhada por Categorias -->
             <div class="report-block">
                 <div class="report-block-title">4. Análise Detalhada por Categorias</div>
                 <div id="rel-filtros" class="filter-bar no-print"></div>
                 <div id="rel-categorias"></div>
             </div>
 
-            <!-- Seção 5: Pontos de Atenção -->
             <div class="report-block">
                 <div class="report-block-title">5. Pontos de Atenção e Correlações Clínicas</div>
                 <div id="rel-atencao"></div>
             </div>
 
-            <!-- Seção 6: Conclusão Técnica & Recomendações -->
             <div class="report-block" style="margin-bottom: 0;">
                 <div class="report-block-title">6. Conclusão Técnica & Recomendações de Acompanhamento</div>
                 <p id="rel-conclusao" style="font-size: 0.88rem; color: #e2e8f0; margin-bottom: 12px;"></p>
@@ -1139,7 +1118,6 @@
             </div>
         </div>
 
-        <!-- Barra de Ações Finais -->
         <div class="card no-print">
             <div class="btn-row" style="margin-top: 0;">
                 <button type="button" class="btn btn-success" onclick="salvarEmPDF(this)">
@@ -1160,7 +1138,7 @@
 </div>
 
 <script>
-    const STORAGE_KEY = 'assistente_lab_multimodal_v4';
+    const STORAGE_KEY = 'assistente_lab_multimodal_v5';
 
     const CATEGORIAS = [
         '1. Hemograma completo',
@@ -1174,6 +1152,11 @@
         '9. Marcadores inflamatórios',
         '10. Outros exames encontrados'
     ];
+
+    if (window.pdfjsLib && window.pdfjsLib.GlobalWorkerOptions) {
+        window.pdfjsLib.GlobalWorkerOptions.workerSrc =
+            'https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js';
+    }
 
     let arquivosAnexados = [];
     let relatorioAtual = null;
@@ -1375,7 +1358,6 @@
         irParaTela('tela-exames');
     }
 
-    /* Gerenciamento e otimização de arquivos (Imagens & PDFs) */
     function configurarDropzone() {
         const dz = document.getElementById('dropzone');
         if (!dz) return;
@@ -1426,11 +1408,12 @@
                         mimeType: 'image/jpeg',
                         base64Data: otimizado.base64,
                         previewUrl: otimizado.previewUrl,
-                        textoLocalPdf: ''
+                        textoLocalPdf: '',
+                        paginasPdf: 0
                     });
                 } else {
                     const base64Pdf = await lerArquivoComoBase64(file);
-                    const textoLocalPdf = await extrairTextoStreamPdfPuro(file);
+                    const pdfInfo = await extrairConteudoPdfComPdfJs(file);
                     arquivosAnexados.push({
                         id: Date.now().toString(36) + Math.random().toString(36).slice(2, 6),
                         nome: file.name,
@@ -1439,8 +1422,14 @@
                         mimeType: 'application/pdf',
                         base64Data: base64Pdf,
                         previewUrl: null,
-                        textoLocalPdf
+                        textoLocalPdf: pdfInfo.texto,
+                        paginasPdf: pdfInfo.numPages
                     });
+                    if (pdfInfo.texto) {
+                        mostrarToast(`PDF "${file.name}" lido (${pdfInfo.numPages} pág.).`);
+                    } else {
+                        mostrarToast(`PDF "${file.name}" carregado sem camada de texto (pode ser imagem/escaneado).`);
+                    }
                 }
             } catch (err) {
                 mostrarToast(`Não foi possível processar o arquivo "${file.name}".`);
@@ -1449,6 +1438,73 @@
 
         document.getElementById('f_arquivos').value = '';
         renderizarArquivos();
+    }
+
+    async function extrairConteudoPdfComPdfJs(file) {
+        try {
+            const buf = await file.arrayBuffer();
+            if (!window.pdfjsLib) {
+                return { texto: await extrairTextoStreamPdfFallback(buf), numPages: 1 };
+            }
+            const loadingTask = window.pdfjsLib.getDocument({ data: new Uint8Array(buf) });
+            const pdf = await loadingTask.promise;
+            const numPages = pdf.numPages || 1;
+            const paginasTexto = [];
+
+            for (let p = 1; p <= numPages; p++) {
+                const page = await pdf.getPage(p);
+                const textContent = await page.getTextContent();
+                let linhaAtual = '';
+                let ultimoY = null;
+                const partes = [];
+
+                for (const item of textContent.items || []) {
+                    if (!('str' in item)) continue;
+                    const str = item.str;
+                    const y = Array.isArray(item.transform) ? item.transform[5] : null;
+                    if (ultimoY !== null && y !== null && Math.abs(y - ultimoY) > 4) {
+                        if (linhaAtual.trim()) partes.push(linhaAtual.trim());
+                        linhaAtual = str;
+                    } else {
+                        linhaAtual += (linhaAtual && !linhaAtual.endsWith(' ') && str && !str.startsWith(' ') ? ' ' : '') + str;
+                    }
+                    ultimoY = y;
+                }
+                if (linhaAtual.trim()) partes.push(linhaAtual.trim());
+                if (partes.length > 0) {
+                    paginasTexto.push(`--- Página ${p} ---\n${partes.join('\n')}`);
+                }
+            }
+
+            const textoUnido = paginasTexto.join('\n').trim();
+            if (textoUnido) {
+                return { texto: textoUnido, numPages };
+            }
+            return { texto: await extrairTextoStreamPdfFallback(buf), numPages };
+        } catch (e) {
+            try {
+                const buf = await file.arrayBuffer();
+                return { texto: await extrairTextoStreamPdfFallback(buf), numPages: 1 };
+            } catch (_) {
+                return { texto: '', numPages: 0 };
+            }
+        }
+    }
+
+    function extrairTextoStreamPdfFallback(buf) {
+        try {
+            const decoder = new TextDecoder('latin1');
+            const raw = decoder.decode(new Uint8Array(buf));
+            const matches = raw.match(/\(([^()\\]{2,140})\)\s*Tj/g);
+            if (!matches || matches.length < 2) return '';
+            const pedacos = matches
+                .map(m => m.replace(/^\(|\)\s*Tj$/g, '').trim())
+                .filter(s => /[a-zA-Z0-9]/.test(s));
+            const unido = pedacos.join(' ').replace(/\s+/g, ' ').trim();
+            return unido.length >= 15 ? unido : '';
+        } catch (e) {
+            return '';
+        }
     }
 
     function otimizarImagemParaBase64(file) {
@@ -1502,23 +1558,6 @@
         });
     }
 
-    async function extrairTextoStreamPdfPuro(file) {
-        try {
-            const buf = await file.arrayBuffer();
-            const decoder = new TextDecoder('latin1');
-            const raw = decoder.decode(new Uint8Array(buf));
-            const matches = raw.match(/\(([^()\\]{2,120})\)\s*Tj/g);
-            if (!matches || matches.length < 4) return '';
-            const pedacos = matches
-                .map(m => m.replace(/^\(|\)\s*Tj$/g, '').trim())
-                .filter(s => /[a-zA-Z0-9]/.test(s));
-            const unido = pedacos.join(' ').replace(/\s+/g, ' ').trim();
-            return unido.length >= 25 ? unido : '';
-        } catch (e) {
-            return '';
-        }
-    }
-
     function removerArquivo(id) {
         const idx = arquivosAnexados.findIndex(a => a.id === id);
         if (idx !== -1) {
@@ -1553,7 +1592,11 @@
         wrap.classList.remove('hidden');
         count.textContent = String(arquivosAnexados.length);
 
-        grid.innerHTML = arquivosAnexados.map(arq => `
+        grid.innerHTML = arquivosAnexados.map(arq => {
+            const extraInfo = arq.tipo === 'PDF' && arq.paginasPdf
+                ? ` • ${arq.paginasPdf} pág.${arq.textoLocalPdf ? ' (texto ok)' : ' (sem texto)'}`
+                : '';
+            return `
             <div class="file-item">
                 ${arq.previewUrl
                     ? `<img src="${arq.previewUrl}" alt="${escaparHtml(arq.nome)}" class="file-thumb">`
@@ -1561,11 +1604,12 @@
                 }
                 <div class="file-meta">
                     <div class="file-name" title="${escaparHtml(arq.nome)}">${escaparHtml(arq.nome)}</div>
-                    <div class="file-size">${arq.tamanhoKb} KB • ${arq.tipo}</div>
+                    <div class="file-size">${arq.tamanhoKb} KB • ${arq.tipo}${extraInfo}</div>
                 </div>
                 <button type="button" class="btn-icon-del" onclick="removerArquivo('${arq.id}')" title="Remover">✕</button>
             </div>
-        `).join('');
+        `;
+        }).join('');
     }
 
     function coletarAnamnese() {
@@ -1585,7 +1629,6 @@
         };
     }
 
-    /* Fluxo Principal de Avaliação (Multimodal Gemini API + Timeout 25s + Fallback Local) */
     async function iniciarAvaliacaoExames() {
         const textoLaudo = document.getElementById('f_laudo_texto').value.trim();
         if (arquivosAnexados.length === 0 && !textoLaudo) {
@@ -1597,6 +1640,11 @@
         const apiKey = document.getElementById('f_api_key').value.trim();
 
         irParaTela('tela-loading');
+
+        if (!apiKey) {
+            executarFallbackLocal(anamnese, textoLaudo, 'Leitura local via PDF.js');
+            return;
+        }
 
         abortControllerAtual = new AbortController();
         const timeoutId = setTimeout(() => {
@@ -1615,7 +1663,7 @@
         } catch (erro) {
             clearTimeout(timeoutId);
             abortControllerAtual = null;
-            executarFallbackLocal(anamnese, textoLaudo, erro?.message || 'Sem conexão com a API');
+            executarFallbackLocal(anamnese, textoLaudo, erro?.message || 'Falha na chamada à API');
         }
     }
 
@@ -1631,6 +1679,8 @@
 
     async function chamarGeminiMultimodal(anamnese, arquivos, textoLaudo, apiKey, signal) {
         const usaH = anamnese.usoHormonios === 'Sim' || anamnese.usoHormonios === 'Já utilizei';
+        const textosExtraidos = arquivos.filter(a => a.textoLocalPdf).map(a => `Arquivo ${a.nome}:\n${a.textoLocalPdf}`).join('\n\n');
+
         const promptUsuario = `Analise os exames laboratoriais anexados seguindo rigorosamente o protocolo técnico e educacional:
 - Extraia TODOS os marcadores presentes nas imagens/PDFs/texto, preservando exatamente os nomes, resultados, unidades de medida e intervalos de referência do laboratório (nunca substitua por valores genéricos).
 - Não invente resultados ilegíveis.
@@ -1651,7 +1701,7 @@ ${usaH ? `7. Quais hormônios utiliza?: ${anamnese.quaisHormonios}
 9. Frequência de aplicação: ${anamnese.frequenciaAplicacao}
 10. Momento da coleta em relação à aplicação: ${anamnese.momentoColeta}` : ''}
 
-${textoLaudo ? `TEXTO ADICIONAL DO LAUDO:\n${textoLaudo}` : ''}`;
+${textosExtraidos ? `TEXTO EXTRAÍDO DOS PDFs:\n${textosExtraidos}\n\n` : ''}${textoLaudo ? `TEXTO ADICIONAL DO LAUDO:\n${textoLaudo}` : ''}`;
 
         const parts = [{ text: promptUsuario }];
         arquivos.forEach(arq => {
@@ -1716,7 +1766,7 @@ ${textoLaudo ? `TEXTO ADICIONAL DO LAUDO:\n${textoLaudo}` : ''}`;
             }
         };
 
-        const url = `https://generativelanguage.googleapis.com/v1beta/models/gemini-3-flash-preview:generateContent?key=${encodeURIComponent(apiKey)}`;
+        const url = `https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent?key=${encodeURIComponent(apiKey)}`;
         const response = await fetch(url, {
             method: 'POST',
             headers: { 'Content-Type': 'application/json' },
@@ -1833,7 +1883,6 @@ ${textoLaudo ? `TEXTO ADICIONAL DO LAUDO:\n${textoLaudo}` : ''}`;
         };
     }
 
-    /* Motor Local de Fallback (quando offline sem API key) */
     const DICIONARIO_MARCADORES = [
         { keys: ['hemoglobina glicada', 'hba1c', 'a1c'], nome: 'Hemoglobina Glicada (HbA1c)', cat: '6. Glicemia e metabolismo' },
         { keys: ['hemoglobina'], nome: 'Hemoglobina', cat: '1. Hemograma completo' },
@@ -1961,10 +2010,10 @@ ${textoLaudo ? `TEXTO ADICIONAL DO LAUDO:\n${textoLaudo}` : ''}`;
             .filter(m => !m.classificacao.toLowerCase().includes('dentro'))
             .map(m => `${m.nome}: ${m.valor} ${m.unidade} (Ref: ${m.referencia}) — ${m.classificacao}.`);
 
-        const temArquivoNaoExtraido = arquivosAnexados.length > 0 && marcadores.length === 0;
-        const avisoFallback = temArquivoNaoExtraido
-            ? 'Modo Offline / Sem Chave API: imagens e PDFs comprimidos exigem OCR na nuvem para leitura automática. Para analisar offline sem chave API, abra a opção "Colar texto do laudo manualmente" na Etapa 2 ou insira uma Chave API Gemini gratuita nas configurações.'
-            : `Análise concluída pelo motor local (${motivoErro}).`;
+        const temArquivoSemTexto = arquivosAnexados.length > 0 && !textosPdfs && marcadores.length === 0;
+        const avisoFallback = temArquivoSemTexto
+            ? 'O PDF/imagem anexado não possui camada de texto selecionável (provavelmente é digitalizado/escaneado). Para ler PDFs escaneados ou fotos automaticamente, insira uma Gemini API Key em "Configurar Chave API Gemini" na Etapa 2 ou cole o texto do laudo.'
+            : `Análise concluída localmente (${motivoErro}).`;
 
         const rawLocal = {
             alerta_critico: marcadores.some(m => m.critico),
@@ -1974,7 +2023,7 @@ ${textoLaudo ? `TEXTO ADICIONAL DO LAUDO:\n${textoLaudo}` : ''}`;
             data_coleta: dataColeta,
             resumo_geral: marcadores.length > 0
                 ? `Foram extraídos e classificados ${marcadores.length} marcador(es) laboratorial(is) localmente frente às referências informadas.`
-                : `Foram registrados ${arquivosAnexados.length} arquivo(s) anexado(s). Cole o texto do laudo ou configure uma Chave API Gemini para extrair automaticamente os valores das imagens/PDFs.`,
+                : `Foram registrados ${arquivosAnexados.length} arquivo(s) anexado(s). Se o PDF for escaneado, configure uma Chave API Gemini ou cole o texto do laudo.`,
             marcadores,
             pontos_atencao: pontosAtencao,
             comparacao_historica: 'Sem exames anteriores anexados para comparação evolutiva.',
@@ -2083,7 +2132,6 @@ ${textoLaudo ? `TEXTO ADICIONAL DO LAUDO:\n${textoLaudo}` : ''}`;
     function renderizarRelatorioVisual(rep) {
         document.getElementById('badge-data-emissao').textContent = `Emissão: ${rep.dataEmissao} • Coleta: ${rep.dataColeta}`;
 
-        // Aviso de fallback offline quando aplicável
         const fbContainer = document.getElementById('fallback-banner-container');
         if (rep.isFallback && rep.motivoFallback) {
             fbContainer.innerHTML = `<div class="fallback-banner">ℹ️ ${escaparHtml(rep.motivoFallback)}</div>`;
@@ -2091,7 +2139,6 @@ ${textoLaudo ? `TEXTO ADICIONAL DO LAUDO:\n${textoLaudo}` : ''}`;
             fbContainer.innerHTML = '';
         }
 
-        // Alerta crítico pulsante
         const critContainer = document.getElementById('alerta-critico-container');
         if (rep.alertasCriticos.length > 0) {
             critContainer.innerHTML = `
@@ -2104,7 +2151,6 @@ ${textoLaudo ? `TEXTO ADICIONAL DO LAUDO:\n${textoLaudo}` : ''}`;
             critContainer.innerHTML = '';
         }
 
-        // 1. Identificação + IMC
         const a = rep.anamnese;
         const altM = parseFloat(a.altura) / 100;
         const pesoKg = parseFloat(a.peso);
@@ -2122,7 +2168,6 @@ ${textoLaudo ? `TEXTO ADICIONAL DO LAUDO:\n${textoLaudo}` : ''}`;
             <div class="id-chip"><span>Data da coleta</span><strong>${escaparHtml(rep.dataColeta)}</strong></div>
         `;
 
-        // 2. Histórico Hormonal
         const usaH = a.usoHormonios === 'Sim' || a.usoHormonios === 'Já utilizei';
         document.getElementById('rel-hormonal').innerHTML = usaH ? `
             <div style="margin-bottom: 10px;">
@@ -2141,7 +2186,6 @@ ${textoLaudo ? `TEXTO ADICIONAL DO LAUDO:\n${textoLaudo}` : ''}`;
             </p>
         `;
 
-        // 3. Resumo Geral (KPIs)
         const total = rep.marcadores.length;
         const normais = rep.marcadores.filter(m => m.tipo === 'ok').length;
         const alterados = total - normais;
@@ -2166,7 +2210,6 @@ ${textoLaudo ? `TEXTO ADICIONAL DO LAUDO:\n${textoLaudo}` : ''}`;
         `;
         document.getElementById('rel-resumo-texto').textContent = rep.resumoGeral;
 
-        // 4. Filtros e Categorias
         document.getElementById('rel-filtros').innerHTML = `
             <button type="button" class="filter-btn ${filtroAtual === 'todos' ? 'active' : ''}" onclick="mudarFiltro('todos')">
                 Mostrar Todos (${total})
@@ -2237,7 +2280,6 @@ ${textoLaudo ? `TEXTO ADICIONAL DO LAUDO:\n${textoLaudo}` : ''}`;
             catContainer.innerHTML = htmlCats;
         }
 
-        // 5. Pontos de Atenção
         const atencaoEl = document.getElementById('rel-atencao');
         if (rep.pontosAtencao.length > 0) {
             atencaoEl.innerHTML = rep.pontosAtencao
@@ -2247,7 +2289,6 @@ ${textoLaudo ? `TEXTO ADICIONAL DO LAUDO:\n${textoLaudo}` : ''}`;
             atencaoEl.innerHTML = `<p style="font-size: 0.85rem; color: var(--muted);">Nenhuma alteração isolada fora da referência foi detectada.</p>`;
         }
 
-        // 6. Conclusão e Recomendações
         document.getElementById('rel-conclusao').textContent = rep.conclusaoTecnica;
         document.getElementById('rel-recomendacoes').innerHTML = rep.recomendacoes
             .map(r => `<li>${escaparHtml(r)}</li>`)
@@ -2261,7 +2302,6 @@ ${textoLaudo ? `TEXTO ADICIONAL DO LAUDO:\n${textoLaudo}` : ''}`;
         }
     }
 
-    /* Copiar Resumo Formatado para WhatsApp */
     function copiarResumoWhatsApp(btn) {
         if (!relatorioAtual) return;
         const r = relatorioAtual;
@@ -2332,7 +2372,6 @@ ${textoLaudo ? `TEXTO ADICIONAL DO LAUDO:\n${textoLaudo}` : ''}`;
         }
     }
 
-    /* Salvar em PDF via jsPDF com fallback imediato */
     function salvarEmPDF(btn) {
         if (!relatorioAtual) return;
         const origText = btn.textContent;
@@ -2390,7 +2429,6 @@ ${textoLaudo ? `TEXTO ADICIONAL DO LAUDO:\n${textoLaudo}` : ''}`;
                 y += 7;
             };
 
-            // Cabeçalho Institucional
             doc.setFillColor(11, 19, 43);
             doc.rect(0, 0, pageWidth, 26, 'F');
             doc.setFont('helvetica', 'bold');
@@ -2457,7 +2495,6 @@ ${textoLaudo ? `TEXTO ADICIONAL DO LAUDO:\n${textoLaudo}` : ''}`;
             addWrapped(r.conclusaoTecnica, 9.2, false, [15, 23, 42], 2);
             r.recomendacoes.forEach(rec => addWrapped(`• ${rec}`, 9, false, [30, 41, 59], 1.5));
 
-            // Rodapé em todas as páginas
             const totalPgs = doc.internal.getNumberOfPages();
             for (let i = 1; i <= totalPgs; i++) {
                 doc.setPage(i);
